@@ -1,0 +1,337 @@
+
+import React, { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { 
+  Sparkles, 
+  Brain, 
+  Target, 
+  Zap, 
+  TrendingUp, 
+  Users, 
+  ChevronRight,
+  Trophy,
+  Shield,
+  Swords,
+  Download,
+  Monitor,
+  Apple
+} from "lucide-react";
+import { motion, useScroll, useTransform } from "framer-motion";
+
+export default function Home() {
+  const { scrollY } = useScroll();
+  const opacity = useTransform(scrollY, [0, 300], [1, 0]);
+  const scale = useTransform(scrollY, [0, 300], [1, 0.8]);
+
+  const handleDownload = (platform) => {
+    // Handle download logic here
+    console.log(`Downloading for ${platform}`);
+  };
+
+  return (
+    <div className="min-h-screen bg-[#010A13] text-white overflow-hidden">
+      {/* Navigation */}
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-[#010A13]/80 backdrop-blur-xl border-b border-[#1a7a9e]/10">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <div className="w-10 h-10 bg-gradient-to-br from-[#1a7a9e] to-amber-400 rounded-lg flex items-center justify-center">
+              <Brain className="w-6 h-6 text-[#010A13]" />
+            </div>
+            <span className="text-xl font-bold bg-gradient-to-r from-[#1a7a9e] to-amber-400 bg-clip-text text-transparent">
+              AI IGL
+            </span>
+          </div>
+          <Button 
+            onClick={() => handleDownload('windows')}
+            className="bg-gradient-to-r from-[#1a7a9e] to-amber-500 hover:from-[#1a7a9e]/90 hover:to-amber-600 text-white font-semibold"
+          >
+            <Download className="w-4 h-4 mr-2" />
+            Download Now
+          </Button>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <motion.section 
+        style={{ opacity, scale }}
+        className="relative min-h-screen flex items-center justify-center px-6 pt-20"
+      >
+        {/* Animated Background */}
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#1a7a9e]/20 rounded-full blur-3xl animate-pulse" />
+          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-amber-500/20 rounded-full blur-3xl animate-pulse delay-1000" />
+        </div>
+
+        <div className="relative max-w-6xl mx-auto text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#1a7a9e]/10 border border-[#1a7a9e]/20 rounded-full mb-8">
+              <Sparkles className="w-4 h-4 text-[#1a7a9e]" />
+              <span className="text-sm text-[#1a7a9e]">Powered by Advanced AI</span>
+            </div>
+          </motion.div>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="text-6xl md:text-8xl font-black mb-6 leading-tight"
+          >
+            Your AI
+            <br />
+            <span className="bg-gradient-to-r from-[#1a7a9e] via-amber-400 to-[#1a7a9e] bg-clip-text text-transparent animate-gradient">
+              In-Game Leader
+            </span>
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="text-xl md:text-2xl text-gray-300 mb-12 max-w-3xl mx-auto"
+          >
+            Real-time strategy, shotcalling, and decision-making powered by AI.
+            Dominate the Rift like never before.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.6 }}
+            className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12"
+          >
+            <Button
+              onClick={() => handleDownload('windows')}
+              className="bg-gradient-to-r from-[#1a7a9e] to-amber-500 hover:from-[#1a7a9e]/90 hover:to-amber-600 text-white h-14 px-8 text-lg font-semibold min-w-[200px]"
+            >
+              <Monitor className="w-5 h-5 mr-2" />
+              Download for Windows
+            </Button>
+            <Button
+              onClick={() => handleDownload('mac')}
+              variant="outline"
+              className="border-[#1a7a9e]/30 hover:bg-[#1a7a9e]/10 h-14 px-8 text-lg font-semibold min-w-[200px]"
+            >
+              <Apple className="w-5 h-5 mr-2" />
+              Download for Mac
+            </Button>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.8 }}
+            className="flex items-center justify-center gap-8 text-sm text-gray-400"
+          >
+            <div className="flex items-center gap-2">
+              <Users className="w-4 h-4" />
+              <span>15,000+ downloads</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Trophy className="w-4 h-4" />
+              <span>Trusted by Challengers</span>
+            </div>
+          </motion.div>
+        </div>
+      </motion.section>
+
+      {/* Features Section */}
+      <section className="relative py-32 px-6">
+        <div className="max-w-7xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-20"
+          >
+            <h2 className="text-5xl md:text-6xl font-black mb-6">
+              Superhuman <span className="text-[#1a7a9e]">Strategy</span>
+            </h2>
+            <p className="text-xl text-gray-400 max-w-2xl mx-auto">
+              AI-powered analysis and decision making that gives you the edge in every game
+            </p>
+          </motion.div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {[
+              {
+                icon: Brain,
+                title: "Real-Time Analysis",
+                description: "AI processes game state in milliseconds, identifying win conditions and threats",
+                gradient: "from-[#1a7a9e] to-[#1a7a9e]/80"
+              },
+              {
+                icon: Target,
+                title: "Smart Shotcalling",
+                description: "Get objective calls, rotation suggestions, and macro strategy guidance",
+                gradient: "from-amber-500 to-amber-600"
+              },
+              {
+                icon: Zap,
+                title: "Instant Decisions",
+                description: "React faster with AI-powered recommendations for fights, trades, and plays",
+                gradient: "from-[#1a7a9e] to-amber-400"
+              },
+              {
+                icon: TrendingUp,
+                title: "Adaptive Learning",
+                description: "AI learns your playstyle and adapts strategies to match your strengths",
+                gradient: "from-amber-400 to-[#1a7a9e]"
+              },
+              {
+                icon: Shield,
+                title: "Risk Assessment",
+                description: "Evaluate fight outcomes and objective contests before committing",
+                gradient: "from-[#1a7a9e] to-amber-500"
+              },
+              {
+                icon: Swords,
+                title: "Team Coordination",
+                description: "Sync with your team through AI-driven communication and timing",
+                gradient: "from-amber-500 to-[#1a7a9e]"
+              }
+            ].map((feature, index) => (
+              <motion.div
+                key={feature.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+              >
+                <Card className="relative p-8 bg-gradient-to-br from-white/5 to-white/0 border-white/10 hover:border-[#1a7a9e]/30 transition-all duration-300 group overflow-hidden h-full">
+                  <div className={`absolute inset-0 bg-gradient-to-br ${feature.gradient} opacity-0 group-hover:opacity-10 transition-opacity duration-300`} />
+                  <div className={`relative w-16 h-16 rounded-2xl bg-gradient-to-br ${feature.gradient} bg-opacity-20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
+                    <feature.icon className="w-8 h-8 text-[#1a7a9e]" />
+                  </div>
+                  <h3 className="text-2xl font-bold mb-3">{feature.title}</h3>
+                  <p className="text-gray-400">{feature.description}</p>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works */}
+      <section className="relative py-32 px-6 bg-gradient-to-b from-transparent via-[#1a7a9e]/5 to-transparent">
+        <div className="max-w-6xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-20"
+          >
+            <h2 className="text-5xl md:text-6xl font-black mb-6">
+              How It <span className="text-amber-400">Works</span>
+            </h2>
+          </motion.div>
+
+          <div className="grid md:grid-cols-3 gap-12">
+            {[
+              {
+                step: "01",
+                title: "Download",
+                description: "Install AI IGL and launch the overlay alongside League of Legends"
+              },
+              {
+                step: "02",
+                title: "Analyze",
+                description: "AI monitors game state, enemy movements, and win conditions in real-time"
+              },
+              {
+                step: "03",
+                title: "Dominate",
+                description: "Receive instant calls and execute winning strategies every game"
+              }
+            ].map((step, index) => (
+              <motion.div
+                key={step.step}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.2 }}
+                className="relative"
+              >
+                <div className="text-8xl font-black text-white/5 mb-4">{step.step}</div>
+                <h3 className="text-3xl font-bold mb-4 bg-gradient-to-r from-[#1a7a9e] to-amber-400 bg-clip-text text-transparent">{step.title}</h3>
+                <p className="text-xl text-gray-400">{step.description}</p>
+                {index < 2 && (
+                  <ChevronRight className="hidden md:block absolute top-1/2 -right-6 w-8 h-8 text-[#1a7a9e]/30" />
+                )}
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="relative py-32 px-6">
+        <div className="max-w-4xl mx-auto text-center">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            className="relative p-12 rounded-3xl bg-gradient-to-br from-[#1a7a9e]/20 to-amber-600/20 border border-[#1a7a9e]/20 overflow-hidden"
+          >
+            <div className="absolute inset-0 bg-gradient-to-br from-[#1a7a9e]/10 to-amber-500/10 blur-3xl" />
+            <div className="relative">
+              <h2 className="text-5xl md:text-6xl font-black mb-6">
+                Ready to <span className="text-[#1a7a9e]">Level Up?</span>
+              </h2>
+              <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+                Download now and start dominating with AI-powered strategy
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <Button 
+                  onClick={() => handleDownload('windows')}
+                  className="bg-gradient-to-r from-[#1a7a9e] to-amber-500 hover:from-[#1a7a9e]/90 hover:to-amber-600 text-white h-14 px-12 text-lg font-semibold"
+                >
+                  <Download className="w-5 h-5 mr-2" />
+                  Download for Windows
+                </Button>
+                <Button 
+                  onClick={() => handleDownload('mac')}
+                  variant="outline"
+                  className="border-[#1a7a9e]/30 hover:bg-[#1a7a9e]/10 h-14 px-12 text-lg font-semibold"
+                >
+                  <Download className="w-5 h-5 mr-2" />
+                  Download for Mac
+                </Button>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-white/10 py-12 px-6">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 bg-gradient-to-br from-[#1a7a9e] to-amber-400 rounded-lg flex items-center justify-center">
+              <Brain className="w-5 h-5 text-[#010A13]" />
+            </div>
+            <span className="font-bold">AI IGL</span>
+          </div>
+          <p className="text-sm text-gray-400">
+            © 2024 AI IGL. Elevate your gameplay with AI.
+          </p>
+        </div>
+      </footer>
+
+      <style jsx>{`
+        @keyframes gradient {
+          0%, 100% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+        }
+        .animate-gradient {
+          background-size: 200% 200%;
+          animation: gradient 3s ease infinite;
+        }
+      `}</style>
+    </div>
+  );
+}
